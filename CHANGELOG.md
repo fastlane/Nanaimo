@@ -58,6 +58,10 @@
   [Jerome Lacoste](https://github.com/lacostej)
   [#67](https://github.com/CocoaPods/Nanaimo/pull/67)
 
+* Write `*/` inside an annotation as `(*)/`, as Xcode does, so a name containing
+  `*/` no longer ends the comment early and produces a plist that cannot be read.  
+  [Jerome Lacoste](https://github.com/lacostej)
+
 
 ## 0.4.0 (2024-10-03)
 
