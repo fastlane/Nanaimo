@@ -315,13 +315,24 @@ module Nanaimo
 
     MANY_WHITESPACES = /#{WHITESPACE}+/
 
-    def read_multiline_comment
-      unless annotation = @scanner.scan(MULTILINE_COMMENT_BODY)
-        raise_parser_error ParseError, 'Failed to terminate multiline comment'
+    if ::String.method_defined?(:byteindex)
+      def read_multiline_comment
+        start_pos = @scanner.pos
+        unless end_pos = @string.byteindex('*/', start_pos)
+          raise_parser_error ParseError, 'Failed to terminate multiline comment'
+        end
+        @scanner.pos = end_pos + 2
+        @string.byteslice(start_pos, end_pos - start_pos)
       end
-      @scanner.pos += 2
+    else
+      def read_multiline_comment
+        unless annotation = @scanner.scan(MULTILINE_COMMENT_BODY)
+          raise_parser_error ParseError, 'Failed to terminate multiline comment'
+        end
+        @scanner.pos += 2
 
-      annotation
+        annotation
+      end
     end
 
     def skip_to_non_space_matching_annotations
