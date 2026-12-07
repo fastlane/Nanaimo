@@ -202,7 +202,8 @@ module Nanaimo
       annotation = object.annotation
       return output unless annotation && !annotation.empty?
       # Write */ as (*)/, as Xcode does, so the comment does not end early.
-      output << ' /*' << annotation.gsub('*/', '(*)/') << '*/'
+      annotation = annotation.gsub('*/', '(*)/') if annotation.include?('*/')
+      output << ' /*' << annotation << '*/'
     end
 
     def value_for(object)
