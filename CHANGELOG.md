@@ -9,6 +9,10 @@
   [Samuel Giddins](https://github.com/segiddins)
   [#68](https://github.com/CocoaPods/Nanaimo/pull/68)  
 
+* Write to an IO output in one write, so saving a project through Xcodeproj
+  takes a third less time (almost half with YJIT); read multiline comments faster.  
+  [Jerome Lacoste](https://github.com/lacostej)
+
 ##### Bug Fixes
 
 * Fix reading multiline hex data while preserving legacy spaces between nibbles.  
