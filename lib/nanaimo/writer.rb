@@ -201,6 +201,8 @@ module Nanaimo
       return output unless object.is_a?(Nanaimo::Object)
       annotation = object.annotation
       return output unless annotation && !annotation.empty?
+      # Write */ as (*)/, as Xcode does, so the comment does not end early.
+      annotation = annotation.gsub('*/', '(*)/') if annotation.include?('*/')
       output << ' /*' << annotation << '*/'
     end
 
