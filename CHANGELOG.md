@@ -58,6 +58,15 @@
   [Jerome Lacoste](https://github.com/lacostej)
   [#67](https://github.com/CocoaPods/Nanaimo/pull/67)
 
+* Detect binary plists that are not valid UTF-8 instead of raising `ArgumentError`.  
+  [tosbaha](https://github.com/tosbaha)
+  [#63](https://github.com/CocoaPods/Nanaimo/issues/63)
+
+* Write the lists in `attributesByRelativePath` and
+  `platformFiltersByRelativePath` on one line in projects at `objectVersion` 77
+  and later, as Xcode does, so saving them no longer reformats them.  
+  [Jerome Lacoste](https://github.com/lacostej)
+
 * Write `*/` inside an annotation as `(*)/`, as Xcode does, so a name containing
   `*/` no longer ends the comment early and produces a plist that cannot be read.  
   [Jerome Lacoste](https://github.com/lacostej)

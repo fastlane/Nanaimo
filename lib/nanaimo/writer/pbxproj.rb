@@ -8,6 +8,8 @@ module Nanaimo
     class PBXProjWriter < Writer
       ISA = String.new('isa', '')
       private_constant :ISA
+      ONE_LINE_LISTS = %w[attributesByRelativePath platformFiltersByRelativePath].freeze
+      private_constant :ONE_LINE_LISTS
 
       def initialize(plist, **args)
         super(plist, **args)
@@ -67,7 +69,20 @@ module Nanaimo
         # section if we're further "indented" (aka deeper) in the project
         @objects_section = true if @indent == 1 && value_for(k) == 'objects'
 
+        flat = @flat_lists
+        # Xcode writes the lists in these dictionaries on one line from objectVersion 77, and on several lines before.
+        @flat_lists = ONE_LINE_LISTS.include?(value_for(k)) && (object_version || 0) >= 77 if indent == 3
         super
+      ensure
+        @flat_lists = flat
+      end
+
+      def write_array(object)
+        n = newlines
+        @newlines = false if @flat_lists
+        super
+      ensure
+        @newlines = n
       end
 
       # Sorts keys by their string value, with `isa` first when
