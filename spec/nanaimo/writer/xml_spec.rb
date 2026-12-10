@@ -51,6 +51,19 @@ module Nanaimo
       end
     end
 
+    describe 'writing a dictionary with a symbol and a string key that write the same' do
+      it 'writes the value added last' do
+        (1..60).each do |size|
+          root = (0...size).each_with_object({}) { |i, hash| hash[format('Key%02d', i)] = 'old' }
+          root[:Key00] = 'new'
+          output = Writer::XMLWriter.new(Plist.new.tap { |p| p.root_object = root }, pretty: true, strict: strict).write
+
+          expect(output.scan('<key>Key00</key>').size).to eq(1), "size #{size}"
+          expect(output).to include("<key>Key00</key>\n\t<string>new</string>"), "size #{size}"
+        end
+      end
+    end
+
     describe 'writing booleans' do
       let(:root_object) { [true, false] }
 
