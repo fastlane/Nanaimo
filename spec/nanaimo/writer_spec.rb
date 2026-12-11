@@ -34,6 +34,13 @@ module Nanaimo
         expect(subject).to eq("#{utf8}{\n\tkey = (\n\t\t{\n\t\t\ta = a;\n\t\t\tb = (\n\t\t\t\tc,\n\t\t\t\td,\n\t\t\t);\n\t\t},\n\t);\n\tquoted = \"foo\\n\\t\\\\bar\";\n}\n")
       end
 
+      it 'writes the same output to an IO in one write and returns the IO' do
+        io = StringIO.new
+        expect(io).to receive(:write).once.and_call_original
+        expect(Writer.new(plist, pretty: pretty, strict: strict, output: io).write).to equal(io)
+        expect(io.string).to eq(subject)
+      end
+
       context 'when strict is false' do
         let(:strict) { false }
         context 'and unknown object types are in the plist' do

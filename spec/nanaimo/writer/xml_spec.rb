@@ -28,6 +28,13 @@ module Nanaimo
         expect(subject).to eq xml_plist("<dict>\n\t<key>key</key>\n\t<array>\n\t\t<dict>\n\t\t\t<key>a</key>\n\t\t\t<string>a</string>\n\t\t\t<key>b</key>\n\t\t\t<array>\n\t\t\t\t<string>c</string>\n\t\t\t\t<string>d</string>\n\t\t\t</array>\n\t\t</dict>\n\t</array>\n\t<key>quoted</key>\n\t<string>foo\n\t\\bar</string>\n</dict>")
       end
 
+      it 'writes the same output to an IO in one write and returns the IO' do
+        io = StringIO.new
+        expect(io).to receive(:write).once.and_call_original
+        expect(Writer::XMLWriter.new(plist, pretty: pretty, strict: strict, output: io).write).to equal(io)
+        expect(io.string).to eq(subject)
+      end
+
       context 'when strict is false' do
         let(:strict) { false }
         context 'and unknown object types are in the plist' do
