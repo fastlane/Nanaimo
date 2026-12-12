@@ -35,7 +35,10 @@ module Nanaimo
     def initialize(plist, pretty: true, output: ::String.new, strict: true)
       @plist = plist
       @pretty = pretty
-      @output = output
+      # Many small writes to an IO cost more than building the plist in a
+      # string and writing it once.
+      @io = output if !output.is_a?(::String) && output.respond_to?(:write)
+      @output = @io ? ::String.new : output
       @indent = 0
       @indent_string = ''
       @newlines = true
@@ -49,6 +52,7 @@ module Nanaimo
       write_utf8
       write_object(@plist.root_object)
       write_newline
+      flush_output
     end
 
     attr_reader :indent, :pretty, :output, :newlines, :strict
@@ -58,6 +62,12 @@ module Nanaimo
 
     def plist_format
       :ascii
+    end
+
+    def flush_output
+      return output unless @io
+      @io.write(output)
+      @io
     end
 
     def write_utf8
