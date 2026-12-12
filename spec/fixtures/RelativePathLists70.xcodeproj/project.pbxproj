@@ -45,14 +45,7 @@
 /* End PBXFileSystemSynchronizedBuildFileExceptionSet section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
-		C10000000000000000000002 /* Sources */ = {
-			isa = PBXFileSystemSynchronizedRootGroup;
-			exceptions = (
-				C10000000000000000000003 /* Exceptions for "Sources" folder in "App" target */,
-			);
-			path = Sources;
-			sourceTree = "<group>";
-		};
+		C10000000000000000000002 /* Sources */ = {isa = PBXFileSystemSynchronizedRootGroup; exceptions = (C10000000000000000000003 /* Exceptions for "Sources" folder in "App" target */, ); path = Sources; sourceTree = "<group>"; };
 /* End PBXFileSystemSynchronizedRootGroup section */
 
 /* Begin PBXGroup section */

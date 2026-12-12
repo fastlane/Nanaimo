@@ -14,6 +14,7 @@ module Nanaimo
         write_object(@plist.root_object)
         write_newline
         write_xml_footer
+        flush_output
       end
 
       private
