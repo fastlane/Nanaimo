@@ -39,9 +39,8 @@ jobs:
             bundler: default
           - ruby: '4.0'
             bundler: default
-          - ruby: 4.1.0-preview2
+          - ruby: '4.1'
             bundler: default
-            preview: true
           - ruby: jruby-10.0
             bundler: default
           - ruby: ruby-head
@@ -62,7 +61,7 @@ jobs:
           java-version: '21'
 
       - name: Set up Ruby
-        uses: ruby/setup-ruby@d04e0ade5751d863a3a446549819cebffb0a6973 # v1.349.0
+        uses: ruby/setup-ruby@34b365e1e32b15356c6b9ac5c747c8bcfc9ffd5b # v1.353.0
         with:
           ruby-version: ${{ matrix.ruby }}
           bundler: ${{ matrix.bundler || 'Gemfile.lock' }}
@@ -70,7 +69,7 @@ jobs:
 
       - name: Run tests
         run: bundle exec rake spec
-        continue-on-error: ${{ matrix.ruby == 'ruby-head' || matrix.preview == true }}
+        continue-on-error: ${{ matrix.ruby == 'ruby-head' }}
 
   lint:
     runs-on: ubuntu-22.04
@@ -79,7 +78,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
       - name: Set up Ruby
-        uses: ruby/setup-ruby@d04e0ade5751d863a3a446549819cebffb0a6973 # v1.349.0
+        uses: ruby/setup-ruby@34b365e1e32b15356c6b9ac5c747c8bcfc9ffd5b # v1.353.0
         with:
           ruby-version: '3.2'
           bundler-cache: true
