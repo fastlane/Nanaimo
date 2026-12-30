@@ -1,0 +1,47 @@
+name: Prepare release
+on:
+  workflow_dispatch:
+    inputs:
+      bump:
+        description: 'Which part of the version to increase'
+        required: true
+        type: choice
+        options:
+          - patch
+          - minor
+          - major
+
+permissions:
+  contents: read
+
+jobs:
+  version_bump:
+    if: github.ref == 'refs/heads/master'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Set up Ruby
+        uses: ruby/setup-ruby@34b365e1e32b15356c6b9ac5c747c8bcfc9ffd5b # v1.353.0
+        with:
+          bundler-cache: true
+          ruby-version: 3.4
+
+      - name: Open the version bump pull request
+        env:
+          BUMP: ${{ inputs.bump }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          bundle exec rake "version_bump[$BUMP]"
+          version=$(ruby -r./lib/nanaimo/version -e 'puts Nanaimo::VERSION')
+          bundle exec rake notes > "$RUNNER_TEMP/notes.md"
+
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git switch -c "version-bump-$version"
+          git commit -m "Version bump to $version" CHANGELOG.md Gemfile.lock lib/nanaimo/version.rb
+          git push origin "version-bump-$version"
+          gh pr create --base master --head "version-bump-$version" --title "Version bump to $version" --body-file "$RUNNER_TEMP/notes.md"
