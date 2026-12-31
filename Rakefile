@@ -3,6 +3,9 @@
 require 'bundler/gem_tasks'
 require 'rspec/core/rake_task'
 
+# The Publish workflow creates the tag: Bundler would name it v0.5.0, and our tags have no v
+Rake::Task['release:source_control_push'].clear
+
 RSpec::Core::RakeTask.new(:spec)
 
 task default: [:spec]
