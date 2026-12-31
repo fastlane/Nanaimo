@@ -33,7 +33,8 @@ task :notes do
   notes = changelog[/^## #{Regexp.escape(current_version)} .*?\n(.*?)(?=^## |\z)/m, 1].to_s.strip
   abort "CHANGELOG.md has no notes for #{current_version}" if notes.empty?
 
-  puts notes
+  # GitHub links #1 and @user itself in releases and pull requests, but not in files
+  puts notes.gsub(/\[([#@][\w-]+(?:\[bot\])?)\]\([^)]+\)/, '\1')
 end
 
 def current_version
@@ -53,12 +54,21 @@ def release_notes(tag)
     pull_request = commit['associatedPullRequests']['nodes'].find { |pr| pr['merged'] && pr['baseRefName'] == 'master' }
     next "* #{commit['message'].lines.first.strip} via #{name}" unless pull_request
 
-    author = pull_request['author']
-    login = " (@#{author['login']}#{'[bot]' if author['__typename'] == 'Bot'})" if author
-    "* #{pull_request['title']} (##{pull_request['number']}) via #{name}#{login}"
+    number = pull_request['number']
+    link = "[##{number}](https://github.com/fastlane/Nanaimo/pull/#{number})"
+    "* #{pull_request['title']} (#{link}) via #{name}#{author_link(pull_request['author'])}"
   end
   # A merge commit and the commits it brings in have the same pull request
-  lines.uniq { |line| line[/ \(#\d+\) via /] || line }.join("\n")
+  lines.uniq { |line| line[/ \(\[#\d+\]\S+ via /] || line }.join("\n")
+end
+
+def author_link(author)
+  return unless author
+
+  login = author['login']
+  return " ([@#{login}[bot]](https://github.com/apps/#{login}))" if author['__typename'] == 'Bot'
+
+  " ([@#{login}](https://github.com/#{login}))"
 end
 
 def commits_since(tag)
