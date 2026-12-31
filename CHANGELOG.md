@@ -30,6 +30,8 @@ After 0.4.0, `rake version_bump` writes the entries from the pull request titles
 * Run CI on JRuby 9.2.21.0, the last 9.2 release (#79) via Eric Amorde (@lacostej)
 * Raise a ParseError when a dictionary key is not a string (#76) via Jerome Lacoste (@lacostej)
 * Fix ASCII reader/writer, escape decoding, and XML writer correctness bugs (#70) via Samuel Giddins (@segiddins)
+  * Reading: reject arrays and dictionaries that aren't closed; decode octal escapes and UTF-16 surrogate pairs correctly; accept multiline hex data, empty block comments and escaped newlines
+  * Writing: quote strings that start like a comment; keep carriage returns in XML; write XML dates in UTC; no longer need the base64 gem
 * Pass a Plist to Writer in the README example (#74) via Jerome Lacoste (@lacostej)
 * Run CI on current Rubies (#69) via Samuel Giddins (@segiddins)
 * Merge 0-4 stable (#66) via Eric Amorde (@amorde)
