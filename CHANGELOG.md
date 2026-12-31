@@ -3,6 +3,38 @@
 After 0.4.0, `rake version_bump` writes the entries from the pull request titles.
 
 
+## 0.5.0 (2026-12-31)
+
+* Write the release notes from pull request titles (#96) via Jerome Lacoste (@lacostej)
+* [ci] publish: tag without a v, and create the GitHub release (#95) via Jerome Lacoste (@lacostej)
+* [ci] publish: remove the step that fails without a tracked .bundle/config (#94) via Jerome Lacoste (@lacostej)
+* [ci] test Ruby 4.1 (#93) via Jerome Lacoste (@lacostej)
+* Bump ruby/setup-ruby from 1.348.0 to 1.349.0 (#92) via dependabot[bot] (@dependabot[bot])
+* Write `*/` in an annotation as `(*)/`, as Xcode does (#75) via Jerome Lacoste (@lacostej)
+* Write to an IO output in one write, and find comment ends with byteindex (#87) via Jerome Lacoste (@lacostej)
+* [ci] test Ruby 4.1.0-preview2, without letting it fail the run (#89) via Jerome Lacoste (@lacostej)
+* Fix the round-trip spec on master: one-line root group in RelativePathLists70 (#91) via Jerome Lacoste (@lacostej)
+* Write attributesByRelativePath and platformFiltersByRelativePath lists on one line from objectVersion 77 (#78) via Jerome Lacoste (@lacostej)
+* Detect binary plists that are not valid UTF-8 (#73) via Jerome Lacoste (@lacostej)
+* Bump ruby/setup-ruby from 1.346.0 to 1.348.0 (#90) via dependabot[bot] (@dependabot[bot])
+* Bump rexml from 3.2.5 to 3.4.7 (#88) via Jerome Lacoste (@lacostej)
+* Write synchronized root groups on one line below objectVersion 77 (#77) via Jerome Lacoste (@lacostej)
+* Optimize parsing and writing (#68) via Samuel Giddins (@segiddins)
+* build: support publishing via CI (#84) via Connor Tumbleson (@iBotPeaches)
+* chore: rename to fastlane org (#86) via Connor Tumbleson (@iBotPeaches)
+* chore: ignore .idea folder (#85) via Connor Tumbleson (@iBotPeaches)
+* Bump ruby/setup-ruby from 1.343.0 to 1.346.0 (#83) via dependabot[bot] (@dependabot[bot])
+* Bump ruby/setup-ruby from 1.338.0 to 1.343.0 (#81) via Jerome Lacoste (@dependabot[bot])
+* Bump actions/setup-java from 6.2.0 to 6.3.0 (#80) via dependabot[bot] (@dependabot[bot])
+* Pin workflow actions to commit SHAs and make the token read-only (#72) via Eric Amorde (@lacostej)
+* Run CI on JRuby 9.2.21.0, the last 9.2 release (#79) via Eric Amorde (@lacostej)
+* Raise a ParseError when a dictionary key is not a string (#76) via Jerome Lacoste (@lacostej)
+* Fix ASCII reader/writer, escape decoding, and XML writer correctness bugs (#70) via Samuel Giddins (@segiddins)
+* Pass a Plist to Writer in the README example (#74) via Jerome Lacoste (@lacostej)
+* Run CI on current Rubies (#69) via Samuel Giddins (@segiddins)
+* Merge 0-4 stable (#66) via Eric Amorde (@amorde)
+
+
 ## 0.4.0 (2024-10-03)
 
 ##### Enhancements
