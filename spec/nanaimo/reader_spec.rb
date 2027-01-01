@@ -171,6 +171,24 @@ module Nanaimo
       end
     end
 
+    describe 'root level dictionaries without the opening brace' do
+      let(:expected) { { 'archiveVersion' => '1', 'classes' => { 'a' => 'b' } } }
+      let(:pairs) { "// !$*UTF8*$!{\n\tarchiveVersion = 1;\n\tclasses = { a = b; };\n" }
+
+      it 'reads them with or without the closing brace, as Xcode does' do
+        expect(Reader.new("#{pairs}}\n").parse!.as_ruby).to eq expected
+        expect(Reader.new(pairs).parse!.as_ruby).to eq expected
+      end
+
+      it 'raises when something follows the closing brace' do
+        expect { Reader.new("#{pairs}}\nb = 2;\n").parse! }.to raise_error(Reader::ParseError, /Found additional characters/)
+      end
+
+      it 'raises when the last semicolon is missing' do
+        expect { Reader.new('a = 1').parse! }.to raise_error(Reader::ParseError, /Dictionary missing ';'/)
+      end
+    end
+
     describe 'unquoted strings' do
       let(:unquoted_string) { 'TEST' }
       let(:reader) { Reader.new("{key = #{unquoted_string}}") }
