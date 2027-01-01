@@ -70,11 +70,19 @@ module Nanaimo
         @objects_section = true if @indent == 1 && value_for(k) == 'objects'
 
         flat = @flat_lists
+        # Xcode writes line breaks and tabs in this value as they are.
+        @raw_line_breaks = value_for(k) == 'productSettingsXML' if indent == 3
         # Xcode writes the lists in these dictionaries on one line from objectVersion 77, and on several lines before.
         @flat_lists = ONE_LINE_LISTS.include?(value_for(k)) && (object_version || 0) >= 77 if indent == 3
         super
       ensure
         @flat_lists = flat
+        @raw_line_breaks = false
+      end
+
+      def write_quoted_string(object)
+        return super unless @raw_line_breaks
+        output << '"' << value_for(object).gsub(/[^\n\t]+/) { |s| Unicode.quotify_string(s) } << '"'
       end
 
       def write_array(object)
