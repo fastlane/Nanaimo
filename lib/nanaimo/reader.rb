@@ -116,7 +116,12 @@ module Nanaimo
     def parse!
       plist_format = ensure_ascii_plist!
       read_string_encoding
+      start_pos = @scanner.pos
       root_object = parse_object
+      if peek_byte == 0x3D # '=': Xcode accepts a root dictionary without the opening brace
+        @scanner.pos = start_pos
+        root_object = parse_dictionary(braces: false)
+      end
 
       eat_whitespace!
       raise_parser_error ParseError, 'Found additional characters after parsing the root plist object' unless @scanner.eos?
@@ -228,10 +233,11 @@ module Nanaimo
       Nanaimo::Array.new(objects, nil)
     end
 
-    def parse_dictionary
+    def parse_dictionary(braces: true)
       objects = {}
       loop do
         skip_to_non_space_matching_annotations
+        break if !braces && @scanner.eos?
         if peek_byte == 0x7D # '}'
           @scanner.pos += 1
           break
