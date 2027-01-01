@@ -3,6 +3,13 @@
 After 0.4.0, `rake version_bump` writes the entries from the pull request titles.
 
 
+## 0.5.1 (2027-01-01)
+
+* Read projects whose opening brace is missing, as Xcode does ([#99](https://github.com/fastlane/Nanaimo/pull/99)) via Jerome Lacoste ([@lacostej](https://github.com/lacostej))
+* Write line breaks in `productSettingsXML` as Xcode does ([#100](https://github.com/fastlane/Nanaimo/pull/100)) via Jerome Lacoste ([@lacostej](https://github.com/lacostej))
+* Add AGENTS.md with the checks and rules for contributors ([#101](https://github.com/fastlane/Nanaimo/pull/101)) via Jerome Lacoste ([@lacostej](https://github.com/lacostej))
+
+
 ## 0.5.0 (2026-12-31)
 
 * Write the release notes from pull request titles ([#96](https://github.com/fastlane/Nanaimo/pull/96)) via Jerome Lacoste ([@lacostej](https://github.com/lacostej))
