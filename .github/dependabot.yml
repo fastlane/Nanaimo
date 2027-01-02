@@ -9,9 +9,6 @@ updates:
   - dependency-name: rake
     versions:
     - ">= 13.a, < 14"
-  - dependency-name: rubocop
-    versions:
-    - "> 0.52.1"
 - package-ecosystem: github-actions
   directory: "/"
   schedule:

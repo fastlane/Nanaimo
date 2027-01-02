@@ -2,16 +2,19 @@
 
 require 'bundler/gem_tasks'
 require 'rspec/core/rake_task'
-require 'rubocop/rake_task'
 
 # The Publish workflow creates the tag: Bundler would name it v0.5.0, and our tags have no v
 Rake::Task['release:source_control_push'].clear
 
 RSpec::Core::RakeTask.new(:spec)
 
-RuboCop::RakeTask.new
+task default: [:spec]
 
-task default: [:spec, :rubocop]
+if RUBY_ENGINE == 'ruby'
+  require 'rubocop/rake_task'
+  RuboCop::RakeTask.new
+  task default: [:rubocop]
+end
 
 task :generate_nextstep_mappings do
   require 'net/http'
