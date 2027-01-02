@@ -1,5 +1,8 @@
 # Nanaimo
 
+[![Gem](https://img.shields.io/gem/v/nanaimo.svg?style=flat)](https://rubygems.org/gems/nanaimo)
+[![Build Status](https://github.com/fastlane/Nanaimo/actions/workflows/test.yml/badge.svg?branch=master)](https://github.com/fastlane/Nanaimo/actions/workflows/test.yml)
+
 Nanaimo is a simple library that implements ASCII Plist serialization and
 deserialization, entirely with native Ruby code (and zero dependencies). It
 also comes with out-of-the-box support for serializing Xcode projects (complete
