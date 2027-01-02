@@ -14,6 +14,7 @@ Gem::Specification.new do |spec|
   spec.summary       = 'A library for (de)serialization of ASCII Plists.'
   spec.homepage      = 'https://github.com/fastlane/Nanaimo'
   spec.license       = 'MIT'
+  spec.metadata      = { 'rubygems_mfa_required' => 'true' }
 
   spec.files         = `git ls-files -z`.split("\x0").reject { |f| f.match(%r{^(test|spec|features)/}) }
   spec.bindir        = 'exe'
