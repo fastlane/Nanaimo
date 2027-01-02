@@ -6,9 +6,7 @@ source 'https://rubygems.org'
 gemspec
 
 group :development do
-  install_if Gem.ruby_version >= Gem::Version.new('2.6') do
-    gem 'rubocop'
-    gem 'rubocop-rake', '~> 0.6.0'
-    gem 'rubocop-rspec', '~> 2.11'
-  end
+  gem 'rubocop'
+  gem 'rubocop-rake', '~> 0.6.0'
+  gem 'rubocop-rspec', '~> 2.11'
 end

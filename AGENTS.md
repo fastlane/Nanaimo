@@ -6,7 +6,7 @@ Nanaimo parses and writes property lists. [Xcodeproj](https://github.com/fastlan
 
 CI runs these, run them before pushing:
 
-- `bundle exec rake spec`: the specs, on Ruby 2.3 and later, and on JRuby
+- `bundle exec rake spec`: the specs, on Ruby 2.7 and later, and on JRuby
 - `bundle exec rake rubocop`: RuboCop, on Ruby 3.2
 
 ## Rules
