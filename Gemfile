@@ -6,7 +6,6 @@ source 'https://rubygems.org'
 gemspec
 
 group :development do
-  gem 'rubocop'
-  gem 'rubocop-rake', '~> 0.6.0'
-  gem 'rubocop-rspec', '~> 2.11'
+  # The same version as Xcodeproj. It can't be installed on JRuby.
+  gem 'rubocop', '1.91.0', platforms: :mri
 end
