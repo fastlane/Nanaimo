@@ -22,25 +22,15 @@ module Nanaimo
 
     module_function
 
-    if Regexp.method_defined?(:match?)
-      def quotify_string(string)
-        return string.dup unless QUOTE_CHARACTER_CLASS.match?(string)
-        string.gsub(QUOTE_CHARACTER_CLASS, QUOTE_MAP)
-      end
+    def quotify_string(string)
+      return string.dup unless QUOTE_CHARACTER_CLASS.match?(string)
+      string.gsub(QUOTE_CHARACTER_CLASS, QUOTE_MAP)
+    end
 
-      def xml_escape_string(string)
-        string = string.to_s
-        return string.dup unless XML_STRING_ESCAPE_CHARACTER_CLASS.match?(string)
-        string.gsub(XML_STRING_ESCAPE_CHARACTER_CLASS, XML_STRING_ESCAPES)
-      end
-    else
-      def quotify_string(string)
-        string.gsub(QUOTE_CHARACTER_CLASS, QUOTE_MAP)
-      end
-
-      def xml_escape_string(string)
-        string.to_s.gsub(XML_STRING_ESCAPE_CHARACTER_CLASS, XML_STRING_ESCAPES)
-      end
+    def xml_escape_string(string)
+      string = string.to_s
+      return string.dup unless XML_STRING_ESCAPE_CHARACTER_CLASS.match?(string)
+      string.gsub(XML_STRING_ESCAPE_CHARACTER_CLASS, XML_STRING_ESCAPES)
     end
 
     ESCAPE_PREFIXES = %W(
@@ -98,7 +88,7 @@ module Nanaimo
             formatted_string << next_char
           end
         else
-          formatted_string << extracted_string[index..-1]
+          formatted_string << extracted_string[index..]
           index = string_length
         end
       end

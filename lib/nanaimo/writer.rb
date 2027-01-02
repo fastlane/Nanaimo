@@ -100,9 +100,8 @@ module Nanaimo
       output
     end
 
-    QUOTED_STRING_REGEXP = %r{\A\z|[^\w\.\$/]|\A___|\A//}
     UNQUOTED_STRING_REGEXP = %r{\A[\w.$/]+\z}
-    private_constant :QUOTED_STRING_REGEXP, :UNQUOTED_STRING_REGEXP
+    private_constant :UNQUOTED_STRING_REGEXP
 
     def needs_quotes?(string)
       cached = @needs_quotes[string]
@@ -110,15 +109,9 @@ module Nanaimo
       @needs_quotes[string] = compute_needs_quotes(string)
     end
 
-    if UNQUOTED_STRING_REGEXP.respond_to?(:match?)
-      def compute_needs_quotes(string)
-        string = string.to_s if string.is_a?(Symbol)
-        !UNQUOTED_STRING_REGEXP.match?(string) || string.start_with?('___', '//')
-      end
-    else
-      def compute_needs_quotes(string)
-        QUOTED_STRING_REGEXP =~ string ? true : false
-      end
+    def compute_needs_quotes(string)
+      string = string.to_s if string.is_a?(Symbol)
+      !UNQUOTED_STRING_REGEXP.match?(string) || string.start_with?('___', '//')
     end
 
     def write_string_quoted_if_necessary(object)
@@ -136,7 +129,7 @@ module Nanaimo
 
     def write_data(object)
       output << '<'
-      hex = value_for(object).unpack('H*').first
+      hex = value_for(object).unpack1('H*')
       i = 0
       while i < hex.size
         if i > 0

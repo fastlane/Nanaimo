@@ -2,19 +2,16 @@
 
 require 'bundler/gem_tasks'
 require 'rspec/core/rake_task'
+require 'rubocop/rake_task'
 
 # The Publish workflow creates the tag: Bundler would name it v0.5.0, and our tags have no v
 Rake::Task['release:source_control_push'].clear
 
 RSpec::Core::RakeTask.new(:spec)
 
-task default: [:spec]
+RuboCop::RakeTask.new
 
-if Gem.ruby_version >= Gem::Version.new('2.6')
-  require 'rubocop/rake_task'
-  RuboCop::RakeTask.new
-  task default: [:rubocop]
-end
+task default: [:spec, :rubocop]
 
 task :generate_nextstep_mappings do
   require 'net/http'
@@ -54,7 +51,7 @@ task :generate_quote_maps do
   }
 
   unquote_map = quote_map.each_with_object("\n" => "\n") do |(value, escaped), map|
-    map[escaped[1..-1]] = value
+    map[escaped[1..]] = value
     map
   end
   quote_map.delete("'")
