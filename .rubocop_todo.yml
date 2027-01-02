@@ -13,12 +13,6 @@ Gemspec/DevelopmentDependencies:
   Exclude:
     - 'nanaimo.gemspec'
 
-# Offense count: 1
-# This cop supports safe autocorrection (--autocorrect).
-Gemspec/RequireMFA:
-  Exclude:
-    - 'nanaimo.gemspec'
-
 # Offense count: 24
 # This cop supports safe autocorrection (--autocorrect).
 Layout/ClosingHeredocIndentation:
