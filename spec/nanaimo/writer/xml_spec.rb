@@ -58,6 +58,29 @@ module Nanaimo
       end
     end
 
+    # CocoaPods 1.17.0 makes these calls without limiting the version of Nanaimo.
+    describe 'writing the acknowledgements of CocoaPods' do
+      it 'keeps working' do
+        plist = Nanaimo::Plist.new({ Title: 'Licenses', PreferenceSpecifiers: [{ FooterText: '© <Pod>' }] }, :xml)
+        contents = StringIO.new
+        Nanaimo::Writer::XMLWriter.new(plist, pretty: true, output: contents, strict: false).write
+
+        expect(contents.string).to eq xml_plist(<<-XML.chomp)
+<dict>
+	<key>PreferenceSpecifiers</key>
+	<array>
+		<dict>
+			<key>FooterText</key>
+			<string>© &lt;Pod&gt;</string>
+		</dict>
+	</array>
+	<key>Title</key>
+	<string>Licenses</string>
+</dict>
+        XML
+      end
+    end
+
     describe 'writing a dictionary with a symbol and a string key that write the same' do
       it 'writes the value added last' do
         (1..60).each do |size|
